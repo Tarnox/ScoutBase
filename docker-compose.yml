@@ -1,0 +1,17 @@
+{
+  # Global options
+  email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+  encode zstd gzip
+
+  # Serve static frontend
+  root * /srv
+  file_server
+
+  # API reverse proxy
+  handle /api/* {
+    reverse_proxy backend:8000
+  }
+}

@@ -1,0 +1,7 @@
+fastapi==0.115.6
+uvicorn[standard]==0.30.6
+SQLAlchemy==2.0.36
+psycopg[binary]==3.2.3
+python-jose==3.3.0
+passlib[bcrypt]==1.7.4
+pydantic==2.9.2

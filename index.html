@@ -1,0 +1,50 @@
+from pydantic import BaseModel, Field
+from typing import Optional
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+class BootstrapRequest(BaseModel):
+    username: str = Field(min_length=3, max_length=64)
+    password: str = Field(min_length=8, max_length=128)
+
+class BootstrapResponse(BaseModel):
+    created: bool
+    username: str
+
+class UserOut(BaseModel):
+    id: int
+    username: str
+    role: str
+    class Config:
+        from_attributes = True
+
+class ItemCreate(BaseModel):
+    name: str
+    category: Optional[str] = None
+    is_consumable: bool = False
+    unit: Optional[str] = None
+    quantity: Optional[float] = None
+    condition: str = "good"
+    location: Optional[str] = None
+    barcode: Optional[str] = None
+    notes: Optional[str] = None
+
+class ItemOut(BaseModel):
+    id: int
+    name: str
+    category: Optional[str] = None
+    is_consumable: bool
+    unit: Optional[str] = None
+    quantity: Optional[float] = None
+    condition: str
+    location: Optional[str] = None
+    barcode: Optional[str] = None
+    notes: Optional[str] = None
+    class Config:
+        from_attributes = True
